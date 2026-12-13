@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIDR | Motorcycle Performance Telemetry & Companion App</title>
+    <meta name="description" content="Sleek, tactical motorcycle telemetry app for Royal Enfield Himalayan and sports bikes. Track odometer, fuel, mileage, and GPS routes in real-time.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ridr-app.vercel.app/">
+    <meta property="og:title" content="RIDR | Motorcycle Performance Telemetry & Companion App">
+    <meta property="og:description" content="Track odometer, fuel levels, mileage, and GPS routes in real-time. Created for bikers, by a biker.">
+    <meta property="og:image" content="https://ridr-app.vercel.app/projects/ridr.png">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-dot"></div>
+                <div>
+                    <span class="logo-text">RIDR</span>
+                    <div class="tagline">for bikers by a biker</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#telemetry">Telemetry</a></li>
+                <li><a href="#download">Download</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="coming-soon-badge reveal reveal-up">
+                        <span class="badge-dot"></span> Coming Soon
+                    </div>
+                    <h1 class="hero-title reveal reveal-up delay-100">RIDE BEYOND<br><span>LIMITS</span></h1>
+                    <p class="hero-desc reveal reveal-up delay-200">
+                        Track every kilometer. Monitor fuel levels, active odometer metrics, and calculate estimate range on the fly. Designed for the Royal Enfield Himalayan 450 and sports motorcycles.
+                    </p>
+                    <div class="hero-buttons reveal reveal-up delay-300">
+                        <a href="#download" class="btn btn-primary">Join Beta</a>
+                        <a href="#telemetry" class="btn btn-secondary">Try Live Widget</a>
+                    </div>
+                </div>
+                <div class="mockup-container reveal reveal-right delay-200">
+                    <div class="mockup-wrapper">
+                        <img src="projects/ridr.png" alt="RIDR Mobile Dashboard Mockup" class="mockup-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="features">
+            <div class="container">
+                <span class="section-label reveal reveal-up">Capabilities</span>
+                <h2 class="section-title reveal reveal-up delay-100">Telemetry meets tactical UI</h2>
+                
+                <div class="showcase-grid">
+                    <!-- Features Menu -->
+                    <div class="features-menu reveal reveal-left delay-200">
+                        <div class="menu-item active" data-view="ai-coach">
+                            <div class="menu-icon">🤖</div>
+                            <div class="menu-details">
+                                <span class="menu-title">AI Coach</span>
+                                <span class="menu-subtitle">Ask anything. Get coached.</span>
+                            </div>
+                            <span class="menu-arrow">→</span>
+                        </div>
+                        <div class="menu-item" data-view="route-planner">
+                            <div class="menu-icon">🗺️</div>
+                            <div class="menu-details">
+                                <span class="menu-title">Route Planner</span>
+                                <span class="menu-subtitle">Save & explore routes</span>
+                            </div>
+                            <span class="menu-arrow">→</span>
+                        </div>
+                        <div class="menu-item" data-view="bike-garage">
+                            <div class="menu-icon">🔧</div>
+                            <div class="menu-details">
+                                <span class="menu-title">Bike Garage</span>
+                                <span class="menu-subtitle">Maintenance & part health</span>
+                            </div>
+                            <span class="menu-arrow">→</span>
+                        </div>
+                        <div class="menu-item" data-view="safety-center">
+                            <div class="menu-icon">🛡️</div>
+                            <div class="menu-details">
+                                <span class="menu-title">Safety Center</span>
+                                <span class="menu-subtitle">SOS contacts & sharing</span>
+                            </div>
+                            <span class="menu-arrow">→</span>
+                        </div>
+                        <div class="menu-item" data-view="achievements">
+                            <div class="menu-icon">🏅</div>
+                            <div class="menu-details">
+                                <span class="menu-title">Achievements</span>
+                                <span class="menu-subtitle">Badges & leaderboard</span>
+                            </div>
+                            <span class="menu-arrow">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Device Simulator -->
+                    <div class="simulator-wrapper reveal reveal-right delay-200">
+                        <div class="phone-frame">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <!-- AI Coach View -->
+                                <div class="sim-view active" id="view-ai-coach">
+                                    <div class="sim-header">
+                                        <span class="sim-header-title">AI Coach</span>
+                                        <span class="sim-header-icon">🤖</span>
+                                    </div>
+                                    <div class="chat-container">
+                                        <div class="chat-bubble user">Analyze my cornering on last lap.</div>
+                                        <div class="chat-bubble coach">
+                                            <strong>AI Coach</strong><br>
+                                            Entry speed was 78 km/h. Lean angle peaked at 38°. Late throttle application delayed exit speed. Open throttle 10% earlier on corner exit.
+                                        </div>
+                                        <div class="chat-bubble user">What was my max lean angle?</div>
+                                        <div class="chat-bubble coach">
+                                            <strong>AI Coach</strong><br>
+                                            Max lean angle: 42° Left (Turn 4), 39° Right (Turn 7).
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Route Planner View -->
+                                <div class="sim-view" id="view-route-planner">
+                                    <div class="map-container">
+                                        <div class="map-search-bar">
+                                            <span class="search-back">←</span>
+                                            <span class="search-text">Where to?</span>
+                                            <span class="search-icon">🔍</span>
+                                        </div>
+                                        <div class="map-filters">
+                                            <span class="filter-chip active">Petrol Pumps</span>
+                                            <span class="filter-chip">Hotels</span>
+                                            <span class="filter-chip">Hospitals</span>
+                                        </div>
+                                        <div class="map-placeholder">
+                                            <div class="map-grid-overlay"></div>
+                                            <div class="map-location-marker">
+                                                <div class="marker-pulse"></div>
+                                                <div class="marker-core"></div>
+                                            </div>
+                                            <div class="map-label">Kolkata</div>
+                                            <div class="map-route-line"></div>
+                                        </div>
+                                        <div class="map-action-bar">
+                                            <button id="sim-start-ride-btn" class="start-ride-btn">
+                                                <span class="play-icon">▶</span>
+                                                <div class="btn-text">
+                                                    <span class="btn-title">START RIDE</span>
+                                                    <span class="btn-desc">Free ride • GPS tracking</span>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bike Garage View -->
+                                <div class="sim-view" id="view-bike-garage">
+                                    <div class="garage-header">
+                                        <span class="sim-header-title">YOUR BIKE GARAGE</span>
+                                        <span class="garage-plus-btn">+</span>
+                                    </div>
+                                    <button class="estimator-btn">⚙️ GENUINE PARTS & SERVICE ESTIMATOR</button>
+                                    <div class="component-health-title">COMPONENT HEALTH</div>
+                                    <div class="components-list">
+                                        <div class="comp-card" data-component="engine-oil">
+                                            <div class="comp-card-header">
+                                                <div>
+                                                    <div class="comp-title">Engine Oil</div>
+                                                    <div class="comp-subtitle">2670 km since service • <span class="life-text">47% life</span></div>
+                                                </div>
+                                                <button class="btn-serviced">Serviced</button>
+                                            </div>
+                                            <div class="comp-progress-bg">
+                                                <div class="comp-progress-fill" style="width: 47%; background: var(--primary);"></div>
+                                            </div>
+                                        </div>
+                                        <div class="comp-card" data-component="chain-sprocket">
+                                            <div class="comp-card-header">
+                                                <div>
+                                                    <div class="comp-title">Chain & Sprocket</div>
+                                                    <div class="comp-subtitle">2670 km since service • <span class="life-text" style="color: var(--secondary); font-weight: bold;">0% life</span></div>
+                                                </div>
+                                                <button class="btn-serviced warning">Serviced</button>
+                                            </div>
+                                            <div class="comp-progress-bg">
+                                                <div class="comp-progress-fill" style="width: 0%; background: var(--secondary);"></div>
+                                            </div>
+                                        </div>
+                                        <div class="comp-card" data-component="brake-pads">
+                                            <div class="comp-card-header">
+                                                <div>
+                                                    <div class="comp-title">Brake Pads</div>
+                                                    <div class="comp-subtitle">2670 km since service • <span class="life-text">33% life</span></div>
+                                                </div>
+                                                <button class="btn-serviced">Serviced</button>
+                                            </div>
+                                            <div class="comp-progress-bg">
+                                                <div class="comp-progress-fill" style="width: 33%; background: var(--primary);"></div>
+                                            </div>
+                                        </div>
+                                        <div class="comp-card" data-component="tires">
+                                            <div class="comp-card-header">
+                                                <div>
+                                                    <div class="comp-title">Tires</div>
+                                                    <div class="comp-subtitle">2670 km since service • <span class="life-text">67% life</span></div>
+                                                </div>
+                                                <button class="btn-serviced">Serviced</button>
+                                            </div>
+                                            <div class="comp-progress-bg">
+                                                <div class="comp-progress-fill" style="width: 67%; background: var(--primary);"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Safety Center View -->
+                                <div class="sim-view" id="view-safety-center">
+                                    <div class="sim-header">
+                                        <span class="sim-header-title">Safety Center</span>
+                                        <span class="sim-header-icon">🛡️</span>
+                                    </div>
+                                    <div class="safety-container">
+                                        <div class="safety-card active">
+                                            <div class="safety-indicator"></div>
+                                            <div>
+                                                <div class="safety-title">Crash Detection</div>
+                                                <div class="safety-desc">Automatic SMS alerts active</div>
+                                            </div>
+                                        </div>
+                                        <div class="safety-card">
+                                            <div class="safety-indicator"></div>
+                                            <div>
+                                                <div class="safety-title">Live Tracking Link</div>
+                                                <div class="safety-desc">Sharing active with 3 contacts</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Achievements View -->
+                                <div class="sim-view" id="view-achievements">
+                                    <div class="sim-header">
+                                        <span class="sim-header-title">Achievements</span>
+                                        <span class="sim-header-icon">🏅</span>
+                                    </div>
+                                    <div class="achievements-container">
+                                        <div class="badge-card">
+                                            <span class="badge-art">🏔️</span>
+                                            <div>
+                                                <div class="badge-title">Mountain Goat</div>
+                                                <div class="badge-desc">Climbed above 3,000m altitude</div>
+                                            </div>
+                                        </div>
+                                        <div class="badge-card">
+                                            <span class="badge-art">⚡</span>
+                                            <div>
+                                                <div class="badge-title">Speed Demon</div>
+                                                <div class="badge-desc">Perfect launch telemetry recorded</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Telemetry Widget -->
+        <section id="telemetry" class="interactive-section">
+            <div class="container dashboard-showcase">
+                <div class="reveal reveal-left">
+                    <span class="section-label">Live Simulator</span>
+                    <h2 class="section-title">Interact with the machine</h2>
+                    <p class="hero-desc" style="margin-bottom: 24px;">
+                        Experience the live telemetry HUD. Click actions on the interface mockup to trigger simulated machine diagnostics and active session tracking.
+                    </p>
+                    <div class="hero-buttons">
+                        <button id="sim-fuel-btn" class="btn btn-secondary">Refuel Tank</button>
+                        <button id="sim-ride-btn" class="btn btn-secondary">Simulate Ride</button>
+                    </div>
+                </div>
+                <div class="reveal reveal-right delay-200">
+                    <!-- Interactive widget widget -->
+                    <div class="phone-widget">
+                        <div class="widget-header">
+                            <span class="widget-title">RIDR HUD</span>
+                            <div class="widget-dot"></div>
+                        </div>
+                        
+                        <!-- Machine Specs -->
+                        <div class="widget-card">
+                            <div class="widget-meta">Active Machine</div>
+                            <div class="widget-flex">
+                                <span id="bike-name" class="widget-bike-name">FURY</span>
+                                <span style="font-size: 11px; opacity:0.6;">Himalayan 450</span>
+                            </div>
+                        </div>
+ 
+                        <!-- Stats grid -->
+                        <div class="widget-grid">
+                            <div class="widget-card">
+                                <div class="widget-meta">Odometer</div>
+                                <div id="widget-odo" class="widget-value">2,670 km</div>
+                            </div>
+                            <div class="widget-card">
+                                <div class="widget-meta">Fuel Level</div>
+                                <div id="widget-fuel" class="widget-value" style="color: var(--primary);">100%</div>
+                            </div>
+                            <div class="widget-card">
+                                <div class="widget-meta">Mileage</div>
+                                <div id="widget-mileage" class="widget-value">24.0 km/L</div>
+                            </div>
+                            <div class="widget-card">
+                                <div class="widget-meta">Est. Range</div>
+                                <div id="widget-range" class="widget-value">288 km</div>
+                            </div>
+                        </div>
+ 
+                        <!-- Action button -->
+                        <button id="widget-action-btn" class="widget-btn-action">Start Ride</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+ 
+        <!-- CTA Download -->
+        <section id="download" class="features" style="text-align: center; background: #000;">
+            <div class="container">
+                <span class="section-label reveal reveal-up">Beta Access</span>
+                <h2 class="section-title reveal reveal-up delay-100" style="margin-bottom: 16px;">COMING SOON</h2>
+                <p class="hero-desc reveal reveal-up delay-200" style="max-width: 600px; margin: 0 auto 40px auto;">
+                    RIDR is currently in private closed beta. Sign up below to get early access and notifications when we launch on iOS and Android.
+                </p>
+                <form id="beta-form" class="beta-input-container reveal reveal-up delay-300">
+                    <input type="email" class="beta-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary" style="margin: 0;">Notify Me</button>
+                </form>
+                <div id="beta-success" style="display: none; color: var(--primary); margin-top: 24px; font-weight: 600; font-size: 16px;">
+                    ✓ Awesome! You've been added to the waitlist. We'll reach out to you from ridrsquad@gmail.com if you're selected.
+                </div>
+                <p class="hero-desc reveal reveal-up delay-400" style="font-size: 14px; margin-top: 24px; opacity: 0.85;">
+                    Have questions? Email us directly at <a href="mailto:ridrsquad@gmail.com" style="color: var(--primary); text-decoration: underline;">ridrsquad@gmail.com</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <p>&copy; 2026 RIDR App. Created by Soumyadeep De.</p>
+            <p>Designed for bikers, by a biker.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
